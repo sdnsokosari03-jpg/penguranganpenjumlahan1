@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b22">
+<title>QUICK BRAIN – TANTANGAN OTAK KILAT</title>
+<style>
+:root{--bg:#080b22;--panel:#111936;--cyan:#35e8ff;--pink:#ff4fd8;--yellow:#ffe66d;--green:#48f0a5;--red:#ff617c;--muted:#a8b4d8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 15%,#17245a 0,transparent 32%),radial-gradient(circle at 85% 80%,#3c1457 0,transparent 30%),var(--bg);color:#f7f8ff;font-family:Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#35e8ff0c 1px,transparent 1px),linear-gradient(90deg,#35e8ff0c 1px,transparent 1px);background-size:34px 34px;pointer-events:none;mask-image:linear-gradient(to bottom,black,transparent)}
+.wrap{width:min(1100px,94vw);margin:auto;padding:22px 0 38px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 16px #35e8ff88;font-size:clamp(18px,3vw,27px)}.pill{border:1px solid #35e8ff66;border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px;letter-spacing:1px}
+.panel{background:linear-gradient(145deg,#151f42ed,#0d1430ed);border:1px solid #35e8ff55;border-radius:24px;box-shadow:0 0 30px #35e8ff16,inset 0 0 25px #35e8ff08;padding:clamp(18px,3vw,30px)}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:8px 0;color:#fff;text-shadow:0 0 22px #ff4fd866}h1 span{color:var(--cyan)}.sub{color:var(--muted);line-height:1.6}.center{text-align:center}.hidden{display:none!important}
+.field{display:block;text-align:left;color:var(--muted);font-size:13px;margin:18px auto;max-width:420px}.field input{width:100%;margin-top:8px;padding:15px 16px;border-radius:12px;border:1px solid #52628d;background:#080f28;color:white;font-size:17px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 14px #35e8ff44}
+.btn{border:0;border-radius:13px;padding:14px 22px;font-size:15px;font-weight:900;letter-spacing:.5px;cursor:pointer;color:#081126;background:linear-gradient(100deg,var(--cyan),#9af7ff);box-shadow:0 5px 0 #168ba1,0 0 20px #35e8ff33;transition:.15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #168ba1}.btn.alt{background:linear-gradient(100deg,#ff74dd,#ffc2f1);box-shadow:0 5px 0 #9a3286}.btn.ghost{background:#202b50;color:#dce7ff;box-shadow:none;border:1px solid #60709c}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{background:#0a122b;border:1px solid #394c7d;border-radius:14px;padding:12px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.stat strong{display:block;font-size:22px;margin-top:5px;color:var(--yellow);font-variant-numeric:tabular-nums}
+.progress{height:9px;background:#080e24;border-radius:99px;overflow:hidden;margin:12px 0 22px;border:1px solid #34446e}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan);transition:width .35s}
+.questionbox{text-align:center;padding:24px 12px 20px;border-radius:20px;background:radial-gradient(ellipse at center,#1d2b59,#111a39 70%);border:1px solid #586b9c;margin-bottom:18px}.leveltag{display:inline-block;color:var(--yellow);border:1px solid #ffe66d77;padding:6px 12px;border-radius:99px;font-size:12px;letter-spacing:1px}.question{font-size:clamp(25px,5vw,43px);font-weight:900;margin:16px 0 8px;line-height:1.2}.hint{color:var(--muted);font-size:13px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{min-height:88px;border:2px solid #405581;border-radius:17px;background:linear-gradient(135deg,#172449,#101a38);color:white;font-size:clamp(20px,3.2vw,28px);font-weight:900;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left;transition:.18s;position:relative;overflow:hidden}.answer .letter{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#263963;color:var(--cyan);font-size:19px}.answer:hover,.answer.hovered{border-color:var(--cyan);box-shadow:0 0 20px #35e8ff66;transform:translateY(-2px)}.answer.selected{border-color:var(--yellow);box-shadow:0 0 25px #ffe66d77}.answer.correct{border-color:var(--green);background:#123c37}.answer.wrong{border-color:var(--red);background:#421d35}.answer:disabled{cursor:default}
+.feedback{min-height:54px;margin-top:15px;padding:12px 15px;border-radius:13px;text-align:center;font-weight:700;line-height:1.45;background:#0a122b;color:var(--muted);border:1px solid #35466f}.feedback.good{color:var(--green);border-color:#48f0a577}.feedback.bad{color:#ff9cad;border-color:#ff617c77}
+.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}.camera-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}.camcard{background:#090f25;border:1px solid #35466f;border-radius:16px;padding:10px}.camhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:8px}.camview{position:relative;aspect-ratio:4/3;background:#050914;border-radius:10px;overflow:hidden}.camview video{display:none}.camview canvas{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camstatus{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}.camera-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.camera-actions .btn{padding:9px 11px;font-size:12px}.gesture-note{font-size:12px;color:var(--muted);line-height:1.55;background:#0b1530;border:1px solid #35466f;padding:12px;border-radius:13px}
+#startScreen,#endScreen{max-width:760px;margin:6vh auto}.emoji{font-size:46px;margin:12px}.leveldots{display:flex;gap:7px;justify-content:center;margin:14px 0}.leveldots span{width:25px;height:7px;border-radius:9px;background:#34466f}.leveldots span.done{background:var(--green);box-shadow:0 0 10px var(--green)}
+.resultscore{font-size:clamp(48px,9vw,82px);font-weight:1000;color:var(--yellow);text-shadow:0 0 22px #ffe66d55}.review{margin:20px auto 0;max-width:600px;text-align:left;color:var(--muted);font-size:14px;line-height:1.7}
+@media(max-width:760px){.camera-layout{grid-template-columns:1fr}.camcard{max-width:320px;margin:auto;width:100%}.hud{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.answers{grid-template-columns:1fr}.answer{min-height:68px}.top{align-items:flex-start;flex-direction:column}.bottomrow{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">⚡ QUICK BRAIN</div><div class="pill">MATH ARCADE • KELAS 2 SD</div></div>
+
+  <section id="startScreen" class="panel center">
+    <div class="emoji">🧠⚡</div>
+    <h1>QUICK <span>BRAIN</span></h1>
+    <h2 style="margin:0;color:var(--pink);letter-spacing:3px">TANTANGAN OTAK KILAT</h2>
+    <p class="sub">Siap mengasah kemampuan penjumlahan dan pengurangan?<br>Taklukkan 5 level, masing-masing 3 tantangan!</p>
+    <label class="field">NAMA SISWA
+      <input id="studentName" maxlength="30" placeholder="Ketik nama kamu..." autocomplete="off">
+    </label>
+    <p class="sub" style="font-size:12px">Pilih jawaban dengan klik / sentuh kotak, atau gunakan kamera dan gesture pinch.</p>
+    <button class="btn" id="startBtn">MULAI TANTANGAN ▶</button>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div class="hud">
+      <div class="stat"><small>PEMAIN</small><strong id="playerHud" style="font-size:16px">—</strong></div>
+      <div class="stat"><small>SKOR</small><strong id="scoreHud">0</strong></div>
+      <div class="stat"><small>WAKTU</small><strong id="timeHud">00:00</strong></div>
+      <div class="stat"><small>SOAL</small><strong id="questionHud">1 / 15</strong></div>
+    </div>
+    <div class="leveldots" id="levelDots"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="camera-layout">
+      <main>
+        <div class="questionbox">
+          <span class="leveltag" id="levelTag">LEVEL 1 • PEMANASAN</span>
+          <div class="question" id="questionText">3 + 2 = ?</div>
+          <div class="hint" id="difficultyText">LOTS • Pilih jawaban yang benar</div>
+        </div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite">Pilih jawabanmu untuk melanjutkan.</div>
+        <div class="bottomrow">
+          <span class="sub" id="methodText">Mode: klik / sentuh</span>
+          <button class="btn ghost" id="nextBtn" disabled>SOAL BERIKUTNYA →</button>
+        </div>
+      </main>
+      <aside class="camcard">
+        <div class="camhead"><b>✋ GESTURE CAM</b><span id="camLed">● OFF</span></div>
+        <div class="camview"><video id="inputVideo" playsinline></video><canvas id="camCanvas" width="640" height="480"></canvas></div>
+        <div class="camstatus" id="camStatus">Kamera belum diaktifkan. Izin kamera akan diminta saat tombol ditekan.</div>
+        <div class="camera-actions">
+          <button class="btn" id="cameraBtn">AKTIFKAN</button>
+          <button class="btn ghost" id="stopCameraBtn">MATIKAN</button>
+        </div>
+        <div class="gesture-note" style="margin-top:10px"><b style="color:var(--cyan)">Cara gesture</b><br>1. Gerakkan telunjuk pada area kamera: kiri/kanan dan atas/bawah memilih kotak A–D.<br>2. Rapatkan ibu jari dan telunjuk (pinch) untuk mengunci pilihan.<br><br>Mouse dan layar sentuh tetap bisa digunakan.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="endScreen" class="panel center hidden">
+    <div class="emoji">🏆✨</div>
+    <h1>TANTANGAN <span>SELESAI!</span></h1>
+    <p class="sub" id="personalPraise">Kerja bagus!</p>
+    <div class="resultscore" id="finalScore">0</div>
+    <div class="sub">POIN AKHIR</div>
+    <div class="review" id="resultDetails"></div>
+    <button class="btn alt" id="replayBtn" style="margin-top:22px">↻ MAIN KEMBALI</button>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script>
+(() => {
+"use strict";
+const questions = [
+ // Level 1
+ {q:"4 + 3 = ...",o:["6","7","8","9"],a:1,d:"LOTS",e:"4 ditambah 3 sama dengan 7."},
+ {q:"Rani punya 8 kelereng. Ia mendapat 5 lagi. Berapa kelereng Rani sekarang?",o:["11","12","13","14"],a:2,d:"MOTS",e:"8 + 5 = 13 kelereng."},
+ {q:"Ada 6 burung di pohon. Datang 4 burung lagi. Lalu 3 burung terbang. Berapa burung yang tersisa?",o:["6","7","8","9"],a:1,d:"HOTS",e:"6 + 4 − 3 = 7 burung."},
+ // Level 2
+ {q:"12 − 5 = ...",o:["6","7","8","9"],a:1,d:"LOTS",e:"12 dikurangi 5 sama dengan 7."},
+ {q:"Bimo memiliki 14 pensil. Ia memberikan 6 pensil kepada temannya. Berapa pensil Bimo sekarang?",o:["7","8","9","10"],a:1,d:"MOTS",e:"14 − 6 = 8 pensil."},
+ {q:"Di rak ada 9 buku cerita dan 7 buku gambar. Sebanyak 5 buku dipinjam. Berapa buku yang masih ada?",o:["10","11","12","13"],a:2,d:"HOTS",e:"9 + 7 − 5 = 11. Jadi jawaban yang tepat adalah 11 buku.",fix:2},
+ // Level 3
+ {q:"9 + 6 = ...",o:["13","14","15","16"],a:2,d:"LOTS",e:"9 ditambah 6 sama dengan 15."},
+ {q:"Dina mengumpulkan 17 stiker. Ia kehilangan 8 stiker. Berapa stiker yang tersisa?",o:["8","9","10","11"],a:1,d:"MOTS",e:"17 − 8 = 9 stiker."},
+ {q:"Ayah membeli 12 jeruk. Ibu membeli 8 jeruk. Mereka makan 6 jeruk. Berapa jeruk yang belum dimakan?",o:["12","13","14","15"],a:2,d:"HOTS",e:"12 + 8 − 6 = 14 jeruk."},
+ // Level 4
+ {q:"16 − 7 = ...",o:["8","9","10","11"],a:1,d:"LOTS",e:"16 dikurangi 7 sama dengan 9."},
+ {q:"Di kelas ada 13 siswa laki-laki dan 12 siswa perempuan. Jika 4 siswa izin, berapa siswa yang hadir?",o:["19","20","21","22"],a:2,d:"MOTS",e:"13 + 12 − 4 = 21 siswa."},
+ {q:"Lala punya 20 permen. Ia memberi 7 kepada adik dan 5 kepada teman. Berapa permen Lala sekarang?",o:["7","8","9","10"],a:1,d:"HOTS",e:"20 − 7 − 5 = 8 permen."},
+ // Level 5
+ {q:"18 + 5 = ...",o:["21","22","23","24"],a:2,d:"LOTS",e:"18 ditambah 5 sama dengan 23."},
+ {q:"Pak Guru menyiapkan 25 lembar kertas. Sebanyak 9 lembar digunakan. Berapa lembar yang tersisa?",o:["14","15","16","17"],a:2,d:"MOTS",e:"25 − 9 = 16 lembar."},
+ {q:"Mira memiliki 15 manik-manik merah dan 12 biru. Ia menggunakan 8 manik-manik untuk gelang. Berapa manik-manik yang tersisa?",o:["17","18","19","20"],a:2,d:"HOTS",e:"15 + 12 − 8 = 19 manik-manik."}
+];
+// Keep every question unique and the answer key consistent.
+questions[5].a = 1; questions[5].e = "9 + 7 − 5 = 11 buku.";
+let name="", index=0, score=0, correctCount=0, startAt=0, timerId=null, answered=false, camera=null, hands=null, stream=null, lastPinch=false, lastHover=-1, audioCtx=null;
+const $ = id => document.getElementById(id);
+const startScreen=$("startScreen"),gameScreen=$("gameScreen"),endScreen=$("endScreen");
+function sound(ok){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain);gain.connect(audioCtx.destination);osc.type="sine";osc.frequency.value=ok?760:190;gain.gain.setValueAtTime(.12,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.22);osc.start();osc.stop(audioCtx.currentTime+.23);}catch(e){}}
+function fmtTime(sec){return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function startGame(){name=$("studentName").value.trim()||"Pejuang Cilik";index=0;score=0;correctCount=0;answered=false;startAt=Date.now();startScreen.classList.add("hidden");endScreen.classList.add("hidden");gameScreen.classList.remove("hidden");$("playerHud").textContent=name;$("scoreHud").textContent="0";$("timeHud").textContent="00:00";clearInterval(timerId);timerId=setInterval(()=>$("timeHud").textContent=fmtTime(Math.floor((Date.now()-startAt)/1000)),500);renderQuestion();}
+function renderQuestion(){answered=false;const item=questions[index],level=Math.floor(index/3)+1,levelNames=["PEMANASAN","MULAI BERPIKIR","ASAH LOGIKA","AHLI HITUNG","MASTER QUICK BRAIN"];$("questionHud").textContent=(index+1)+" / 15";$("levelTag").textContent="LEVEL "+level+" • "+levelNames[level-1];$("questionText").textContent=item.q;$("difficultyText").textContent=item.d+" • Pilih jawaban yang benar";$("feedback").className="feedback";$("feedback").textContent="Pilih jawabanmu untuk melanjutkan.";$("nextBtn").disabled=true;$("nextBtn").textContent=index===14?"LIHAT HASIL →":"SOAL BERIKUTNYA →";$("progressBar").style.width=(index/15*100)+"%";[...$("levelDots").children].forEach((dot,i)=>dot.classList.toggle("done",i<level-1));$("answers").innerHTML="";item.o.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.type="button";b.dataset.index=i;b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span>';b.addEventListener("click",()=>choose(i));$("answers").appendChild(b);});}
+function choose(choice){if(answered)return;answered=true;const item=questions[index],ok=choice===item.a;if(ok){score+=100+(item.d==="HOTS"?50:item.d==="MOTS"?25:0);correctCount++;sound(true);}else sound(false);$("scoreHud").textContent=score;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&!ok)b.classList.add("wrong");});$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?"✓ HEBAT! Jawabanmu benar. ":"✦ Tetap semangat! Jawaban yang benar: "+item.o[item.a]+". ")+item.e;$("nextBtn").disabled=false;$("progressBar").style.width=((index+1)/15*100)+"%";$("questionHud").textContent=(index+1)+" / 15";}
+function nextQuestion(){if(!answered)return;if(index<14){index++;renderQuestion();}else finishGame();}
+function finishGame(){clearInterval(timerId);stopCamera();gameScreen.classList.add("hidden");endScreen.classList.remove("hidden");const elapsed=Math.floor((Date.now()-startAt)/1000);$("finalScore").textContent=score;$("personalPraise").textContent=correctCount>=13?"Luar biasa, "+name+"! Kamu MASTER QUICK BRAIN! 🌟":correctCount>=9?"Hebat, "+name+"! Terus latih kemampuan berhitungmu! 🚀":"Terima kasih sudah mencoba, "+name+"! Setiap latihan membuatmu semakin hebat! 💪";$("resultDetails").innerHTML="Nama: <b style='color:white'>"+escapeHtml(name)+"</b><br>Jawaban benar: <b style='color:white'>"+correctCount+" dari 15</b><br>Waktu: <b style='color:white'>"+fmtTime(elapsed)+"</b><br><br>Terus berlatih penjumlahan dan pengurangan, ya!";}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",startGame);$("nextBtn").addEventListener("click",nextQuestion);$("replayBtn").addEventListener("click",()=>{endScreen.classList.add("hidden");startScreen.classList.remove("hidden");$("studentName").value=name;});
+function setHover(n){if(n===lastHover)return;lastHover=n;[...$("answers").children].forEach((b,i)=>b.classList.toggle("hovered",i===n&&!answered));}
+async function startCamera(){if(!navigator.mediaDevices?.getUserMedia){$("camStatus").textContent="Browser tidak mendukung akses kamera. Gunakan klik atau layar sentuh.";return;}try{$("cameraBtn").disabled=true;$("camStatus").textContent="Meminta izin kamera...";stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480},audio:false});const video=$("inputVideo");video.srcObject=stream;await video.play();if(!window.Hands){throw new Error("MediaPipe Hands belum berhasil dimuat. Periksa koneksi internet.");}hands=new Hands({locateFile:(file)=>"https://cdn.jsdelivr.net/npm/@mediapipe/hands/"+file});hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.65,minTrackingConfidence:.6});hands.onResults(onHandResults);camera=new Camera(video,{onFrame:async()=>{if(hands)await hands.send({image:video});},width:640,height:480});camera.start();$("camLed").textContent="● LIVE";$("camLed").style.color="var(--green)";$("camStatus").textContent="Kamera aktif. Arahkan telunjuk, lalu pinch untuk memilih."; $("methodText").textContent="Mode: gesture tangan / klik / sentuh";}catch(err){stopCamera();$("camStatus").textContent="Kamera tidak dapat dijalankan: "+err.message+" Gunakan klik atau layar sentuh.";}finally{$("cameraBtn").disabled=false;}}
+function onHandResults(results){const canvas=$("camCanvas"),ctx=canvas.getContext("2d");ctx.save();ctx.clearRect(0,0,canvas.width,canvas.height);if(results.image)ctx.drawImage(results.image,0,0,canvas.width,canvas.height);if(results.multiHandLandmarks&&results.multiHandLandmarks.length){const lm=results.multiHandLandmarks[0],tip=lm[8],thumb=lm[4];const x=tip.x,y=tip.y;const pinch=Math.hypot(tip.x-thumb.x,tip.y-thumb.y)<.055;ctx.fillStyle="#35e8ff";ctx.beginPath();ctx.arc((1-x)*canvas.width,y*canvas.height,12,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#ff4fd8";ctx.lineWidth=4;ctx.beginPath();ctx.arc((1-x)*canvas.width,y*canvas.height,21,0,Math.PI*2);ctx.stroke();const px=1-x;const col=px<.5?0:1;const row=y<.5?0:1;const found=row*2+col;setHover(found);if(pinch&&!lastPinch&&found>=0&&!answered){choose(found);}lastPinch=pinch;}else{setHover(-1);lastPinch=false;}ctx.restore();}
+function stopCamera(){try{if(camera){camera.stop();camera=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(hands){hands.close();hands=null;}}catch(e){}$("camLed").textContent="● OFF";$("camLed").style.color="var(--muted)";if($("camStatus"))$("camStatus").textContent="Kamera mati. Klik AKTIFKAN untuk menggunakan gesture.";if($("cameraBtn"))$("cameraBtn").disabled=false;setHover(-1);}
+$("cameraBtn").addEventListener("click",startCamera);$("stopCameraBtn").addEventListener("click",stopCamera);
+window.addEventListener("beforeunload",stopCamera);
+})();
+</script>
+</body>
+</html>
